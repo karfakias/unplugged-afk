@@ -26,4 +26,5 @@ public interface IPlayerListInvoker
 {
 	void unplugged$toggleHideBroadcastMessage(boolean toggle);
 	void unplugged$removePlayerWithoutHooks(ServerPlayer player);
+	void unplugged$savePlayerData(ServerPlayer player);
 }

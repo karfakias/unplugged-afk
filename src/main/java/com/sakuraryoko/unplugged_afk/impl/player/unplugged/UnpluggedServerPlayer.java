@@ -908,6 +908,19 @@ public class UnpluggedServerPlayer extends ServerPlayer
 		this.dismount();
 		super.die(damageSource);
 
+		// Vanilla drops and clears the inventory on death. Persist that state now, otherwise the
+		// real player's playerdata still holds the pre-death items and they reappear on relogin.
+		//#if MC >= 1.21.8
+		//$$ MinecraftServer server = this.level().getServer();
+		//#else
+		MinecraftServer server = this.getServer();
+		//#endif
+
+		if (server != null)
+		{
+			((IPlayerListInvoker) server.getPlayerList()).unplugged$savePlayerData(this);
+		}
+
 		if (ConfigWrap.unplugged().resetHealthUponDeath)
 		{
 			this.setHealth(20.0F);
