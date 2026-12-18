@@ -21,7 +21,7 @@
     },
     "unplugged": {
         "defaultUnpluggedTimeout": 360,
-        "maximumUnpluggedTimeout": 360,
+        "maximumUnpluggedTimeout": 600,
         "resetHealthUponDeath": false,
         "unpluggedDisableDamage": false,
         "unpluggedHidePlayer": false,
