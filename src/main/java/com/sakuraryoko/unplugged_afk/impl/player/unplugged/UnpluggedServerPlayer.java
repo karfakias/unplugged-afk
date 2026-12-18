@@ -391,6 +391,21 @@ public class UnpluggedServerPlayer extends ServerPlayer
 		return shadow;
 	}
 
+	//#if MC >= 26.3
+	//$$ // Ticks to keep the real player's socket open after the kick is sent. The client normally
+	//$$ // closes its side as soon as it reads the kick, so this is only a fallback. Closing the
+	//$$ // socket while the client still has unread data resets it, and the client can lose the kick.
+	//$$ private static final int KICK_CLOSE_DELAY_TICKS = 60;
+	//$$
+	//$$ private static void kickRealPlayer(MinecraftServer server, ServerPlayer player, Component message)
+	//$$ {
+		//$$ net.minecraft.server.network.ServerGamePacketListenerImpl connection = player.connection;
+		//$$ connection.send(new net.minecraft.network.protocol.common.ClientboundDisconnectPacket(message));
+		//$$ server.schedule(new TickTask(server.getTickCount() + KICK_CLOSE_DELAY_TICKS,
+				//$$ () -> connection.disconnect(message)));
+	//$$ }
+	//#endif
+
 	public static void createFromPlayer(MinecraftServer server, ServerPlayer player, int time, String reason)
 	{
 		if (time <= 0)
@@ -425,7 +440,11 @@ public class UnpluggedServerPlayer extends ServerPlayer
 		}
 
 		server.getPlayerList().remove(player);
+		//#if MC >= 26.3
+		//$$ kickRealPlayer(server, player, kickMsg);
+		//#else
 		player.connection.disconnect(kickMsg);
+		//#endif
 		//#if MC >= 1.21.2
 		//$$ server.schedule(new TickTask(server.getTickCount() + 2,
 		//$$ 		() -> createFromPlayerPhase2(server, profile, finalTime, timeout, reason, pos, game, health, isFlying)));
