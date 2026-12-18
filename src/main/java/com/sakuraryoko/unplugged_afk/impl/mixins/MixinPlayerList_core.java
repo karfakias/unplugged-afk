@@ -74,12 +74,20 @@ public abstract class MixinPlayerList_core implements IPlayerListInvoker
 	@Shadow @Final private List<ServerPlayer> players;
 	@Shadow @Final private Map<UUID, ServerPlayer> playersByUUID;
 
+	@Shadow public abstract void save(ServerPlayer player);
+
 	@Override
 	public void unplugged$removePlayerWithoutHooks(ServerPlayer player)
 	{
 		player.remove(Entity.RemovalReason.UNLOADED_WITH_PLAYER);
 		this.players.remove(player);
 		this.playersByUUID.remove(player.getUUID(), player);
+	}
+
+	@Override
+	public void unplugged$savePlayerData(ServerPlayer player)
+	{
+		this.save(player);
 	}
 
 	//#if MC >= 1.21.10
